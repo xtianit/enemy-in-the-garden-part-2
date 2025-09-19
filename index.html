@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Enemy in the Garden Series</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="quiz.css" />
+
+        <style>
+            /* Professional Engaging Spinner */
+            .tab-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 150px;
+                width: 100%;
+                position: relative;
+            }
+
+            /* Hide the original Font Awesome icon */
+            .tab-spinner i {
+                display: none;
+            }
+
+            /* Main spinner ring */
+            .tab-spinner::before {
+                content: "";
+                position: absolute;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                border: 3px solid rgba(74, 109, 167, 0.1);
+                border-top: 3px solid #4a6da7;
+                border-right: 3px solid #4a6da7;
+                box-shadow: 0 0 15px rgba(74, 109, 167, 0.1);
+                animation: spinClockwise 1.2s
+                    cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            }
+
+            .highlight {
+                color: #4a6da7;
+                font-weight: bold;
+                text-decoration: underline;
+            }
+
+            /* Inner spinner ring */
+            .tab-spinner::after {
+                content: "";
+                position: absolute;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 3px solid rgba(74, 109, 167, 0.05);
+                border-bottom: 3px solid #4a6da7;
+                border-left: 3px solid #4a6da7;
+                animation: spinCounterClockwise 1.8s
+                    cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            }
+
+            /* Create the pulse effect */
+            @keyframes spinClockwise {
+                0% {
+                    transform: rotate(0deg) scale(1);
+                }
+                50% {
+                    transform: rotate(180deg) scale(1.1);
+                    border-top-color: #5b7fbf;
+                    border-right-color: #5b7fbf;
+                    box-shadow: 0 0 20px rgba(74, 109, 167, 0.4);
+                }
+                100% {
+                    transform: rotate(360deg) scale(1);
+                }
+            }
+
+            @keyframes spinCounterClockwise {
+                0% {
+                    transform: rotate(0deg) scale(1);
+                }
+                50% {
+                    transform: rotate(-180deg) scale(1.15);
+                    border-bottom-color: #5b7fbf;
+                    border-left-color: #5b7fbf;
+                }
+                100% {
+                    transform: rotate(-360deg) scale(1);
+                }
+            }
+
+            /* Add a subtle pulsating dot in the center */
+            .tab-spinner .center-dot {
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                background-color: #4a6da7;
+                border-radius: 50%;
+                animation: pulseDot 1.5s ease-in-out infinite;
+            }
+
+            @keyframes pulseDot {
+                0%,
+                100% {
+                    transform: scale(0.7);
+                    opacity: 0.5;
+                }
+                50% {
+                    transform: scale(1);
+                    opacity: 0.8;
+                    box-shadow: 0 0 10px rgba(74, 109, 167, 0.6);
+                }
+            }
+
+            /* Keep your existing fade transition */
+            .tab-content {
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+            }
+
+            .tab-content.active {
+                opacity: 1;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Loading Screen -->
+        <div class="loader-container">
+            <div class="loader-logo">
+                <img src="./logo.png" alt="Sunday School Logo" />
+                <div class="pulse"></div>
+            </div>
+            <div class="ministry-name">Life Gate Ministries Worldwide</div>
+            <div class="loader-text">Loading Sunday School Lesson</div>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="inner-logo-container">
+            <img src="./logo.png" alt="Sunday School Logo" class="logo" />
+        </div>
+
+        <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Toggle theme"
+            style="z-index: 99999"
+        >
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="container">
+            <h1><b>SUNDAY SCHOOL LESSON</b></h1>
+            <h2>
+                <b>DATE: <span>September 21, 2025</span></b>
+            </h2>
+            <h2>
+                <b> ENENY IN THE GARDEN PART II</b>
+            </h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="lessonProgress"></div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('intro')">
+                    Introduction
+                </button>
+                <button class="tab-btn" onclick="openTab('lesson')">
+                    Lesson
+                </button>
+
+                <button class="tab-btn" onclick="openTab('conclusion')">
+                    Conclusion
+                </button>
+                <button class="tab-btn" onclick="openTab('application')">
+                    Application
+                </button>
+
+                <button class="tab-btn" onclick="openTab('quiz')">Quiz</button>
+                <button class="tab-btn" onclick="openTab('prayer')">
+                    Prayer Points
+                </button>
+            </div>
+
+            <div id="tab-spinner" class="tab-spinner" style="display: none">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="intro" class="tab-content active">
+                <div class="memory-verse">
+                    <h1><b>🧠📝 Memory Verse</b></h1>
+                    <blockquote>
+                        <b>
+                            Behold all souls are mine; as the soul of the
+                            father; so also the soul of the son, the soul that
+                            sinneth it shall die. Ezekiel 18:4
+                        </b>
+
+                        <br />
+                        <button
+                            onclick="showBibleVersions('Ezekiel 18:4')"
+                            class="verse-btn btn-sm"
+                        >
+                            📖 Read Other Versions
+                        </button>
+                    </blockquote>
+                </div>
+                <h2><b>Text: Genesis 3:1-8 📚</b></h2>
+                <blockquote>
+                    <button
+                        onclick="showBibleVersions('Genesis 3:1-8')"
+                        class="verse-btn btn-sm"
+                    >
+                        📖 Read Genesis 3:1-8
+                    </button>
+                </blockquote>
+
+                <h2><b>INTRODUCTION</b> 🧠✨📖</h2>
+                <p>
+                    The comming of new things or persons always bring in a
+                    change in the atmosphere whether great or small. This
+                    enemy’s entrance into the garden brought an appreciable
+                    <b
+                        ><em onclick="showBibleVersions('turn-of-events')"
+                            >turn of events</em
+                        ></b
+                    >
+                    in the Garden of Eden. A people could be living together
+                    peacefully until some money is given to the organization.
+                    Then you will see some superiority, intelligence, smartness,
+                    grudges, etc set in among them in a bid to outwit others.
+                    Let us consider the text.
+                </p>
+
+                <div class="aims-objectives">
+                    <h3><b>AIMS AND OBJECTIVES</b> 🎯📖💡</h3>
+                    <p>
+                        <strong>AIMS:</strong> To look out for the enemy in the
+                        garden. ⚠️🕊️📖💰🤔
+                    </p>
+
+                    <p>
+                        <strong>OBJECTIVES:</strong> To undo the works of the
+                        enemy through careful study of the
+                        <b><em>turn of events</em></b
+                        >.🕊️⚖️📖💰🤔
+                    </p>
+                </div>
+            </div>
+
+            <div id="lesson" class="tab-content">
+                <div class="lesson-section">
+                    <h3><b>Text Review/Lesson 🧠💡</b></h3>
+
+                    <ol>
+                        <li>
+                            <b>The Pace Setter - Vs 1:</b><br />
+                            <button
+                                onclick="showBibleVersions('Genesis 3:1')"
+                                class="verse-btn btn-sm"
+                            >
+                                📖 Read Genesis 3:1
+                            </button>
+
+                            <p>
+                                In the relationship between God and Adam's
+                                family, God is seen as the
+                                <em
+                                    ><b
+                                        onclick="showBibleVersions('pace-setter')"
+                                        >pace-setter</b
+                                    ></em
+                                >
+                                and initiator. When the enemy came, his target
+                                was nothing short. His question
+                                <em><b>"has God said....?"</b></em>
+                                was to turn their attention from the first
+                                <b
+                                    ><i
+                                        onclick="showBibleVersions('pace-setter')"
+                                        >pace-setter</i
+                                    ></b
+                                >, except that he won't succeed in his venture.
+                                Christians have abandoned the Holy Ghost our
+                                <b
+                                    ><i
+                                        onclick="showBibleVersions('pace-setter')"
+                                        >pace-setter</i
+                                    ></b
+                                >
+                                and are led by others, the reason they often
+                                fail.
+                            </p>
+                        </li>
+
+                        <li>
+                            <b>Divided Attention:</b> Vs 2:
+                            <br />
+                            <button
+                                onclick="showBibleVersions('Genesis 3:2')"
+                                class="verse-btn btn-sm"
+                            >
+                                📖 Read Genesis 3:2
+                            </button>
+                            <p>
+                                Eve divided her attention between God whom she
+                                had known with a stranger and opened a business
+                                of conversation. When our attention is divided
+                                between what God says and others say, then
+                                trouble is inevitable.
+                            </p>
+                        </li>
+
+                        <li>
+                            <b>Addition to God's Command:</b> Vs 2-3:
+                            <br />
+                            <button
+                                onclick="showBibleVersions('Genesis 3:2-3')"
+                                class="verse-btn btn-sm"
+                            >
+                                📖 Read Genesis 3:2-3
+                            </button>
+                            <p>
+                                What are the additions <sup><b></b>(i)</sup>We
+                                may eat of the fruit <sup>(ii)</sup>Neither
+                                shall ye touch it.
+                            </p>
+                            <p>
+                                Why Eve added to the commandment is obviously
+                                the same reason men today do their addition -
+                            </p>
+                            <ol type="a">
+                                <li>
+                                    Perhaps she wasn't paying attention to the
+                                    teachings of Adam.
+                                </li>
+                                <li>
+                                    To show to others that God speaks much to
+                                    them.
+                                </li>
+                                <li>
+                                    To promote self introduced religion and
+                                    doctrine above God's lifesytle.
+                                </li>
+                            </ol>
+                        </li>
+                        <p></p>
+                        <li>
+                            <b onclick="showBibleVersions('contra-iction')"
+                                >Contradiction to God’s Word:</b
+                            >
+                            Vs 4-5:
+                            <br />
+                            <button
+                                onclick="showBibleVersions('Genesis 3:4-5')"
+                                class="verse-btn btn-sm"
+                            >
+                                📖 Read Genesis 3:4-5
+                            </button>
+                            <p>
+                                All that the serpent said was a lie to turn them
+                                away from God. Man have always been gods (Gen.
+                                1:26-27, Ps. 82:6). The eating if the fruit only
+                                opened their eyes to evil because they have
+                                already known good only but he dared to
+                                experience evil.
+                                <br />
+                                <button
+                                    onclick="showBibleVersions('Genesis 1:26-27')"
+                                    class="verse-btn btn-sm"
+                                >
+                                    📖 Read Genesis 1:26-27
+                                </button>
+                                <button
+                                    onclick="showBibleVersions('Psalm 82:6')"
+                                    class="verse-btn btn-sm"
+                                >
+                                    📖 Read Psalm 82:6
+                                </button>
+                            </p>
+                        </li>
+                        <li>
+                            <b>Transgression and Consequences:</b> Vs 6-8:
+                            <br />
+                            <button
+                                onclick="showBibleVersions('Genesis 3:6-8')"
+                                class="verse-btn btn-sm"
+                            >
+                                📖 Read Genesis 3:6-8
+                            </button>
+                            <ol type="a">
+                                <li>
+                                    She saw that is was good for food - (The
+                                    lost of the flesh)
+                                </li>
+                                <li>
+                                    It was pleasant to the eyes. (The lost of
+                                    the eyes) 1 Jn 2:16
+                                </li>
+                                <li>To make one wise (The pride of life)</li>
+                                <li>
+                                    Their action brought nackedness, separated
+                                    them from God and they earn a low quality
+                                    life by taking leaves as clothes.
+                                </li>
+                            </ol>
+                            <button
+                                onclick="showBibleVersions('1 John 2:16')"
+                                class="verse-btn btn-sm"
+                            >
+                                📖 Read 1 John 2:16
+                            </button>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="conclusion" class="tab-content">
+                <h2>Conclusion 📜</h2>
+                <p>
+                    If we know and see the enemy coming we can resist him.
+                    Therefore be vigilant and give no place to the enemy.
+                </p>
+            </div>
+
+            <div id="application" class="tab-content">
+                <h2>Personal Application 🧠🙏</h2>
+                <div class="reflection-section">
+                    <div class="interactive-cards">
+                        <!-- Understanding Check -->
+                        <div class="reflection-card">
+                            <h3>
+                                Understanding the Danger of Subtle Temptation
+                                🐍⚠️
+                            </h3>
+                            <p>
+                                Just as Eve faced a subtle conversation that
+                                shifted her attention, so do we today. On a
+                                scale of 1 to 10, how prepared are you now to
+                                recognize and resist the enemy’s attempts to
+                                shift your focus away from God, your
+                                pace-setter?
+                            </p>
+                            <div class="rating-container">
+                                <input
+                                    type="range"
+                                    min="1"
+                                    max="10"
+                                    value="5"
+                                    class="love-slider"
+                                    id="influenceRating"
+                                />
+                                <span class="rating-value">5/10</span>
+                            </div>
+                            <div class="rating-feedback"></div>
+                        </div>
+
+                        <!-- Action Plan -->
+                        <div class="reflection-card">
+                            <h3>Action Steps to Resist the Enemy 🛡️🚫</h3>
+                            <div class="action-items">
+                                <div class="action-item">
+                                    <input type="checkbox" id="action1" />
+                                    <label for="action1">
+                                        Stay alert to subtle suggestions that
+                                        question God’s Word 👀
+                                    </label>
+                                </div>
+                                <div class="action-item">
+                                    <input type="checkbox" id="action2" />
+                                    <label for="action2">
+                                        Strengthen daily devotion through prayer
+                                        and Bible meditation 📖🙏
+                                    </label>
+                                </div>
+                                <div class="action-item">
+                                    <input type="checkbox" id="action3" />
+                                    <label for="action3">
+                                        Guard your mind and relationships
+                                        against negative influence 🙅‍♂️
+                                    </label>
+                                </div>
+                                <div class="action-item">
+                                    <input type="checkbox" id="action4" />
+                                    <label for="action4">
+                                        Speak the Word of God with boldness when
+                                        tempted 🗣️✝️
+                                    </label>
+                                </div>
+                                <button class="add-action-btn">
+                                    Add Personal Action
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reflection Journal -->
+                    <div class="reflection-journal">
+                        <h3>Reflection Journal ✍️📖</h3>
+                        <div class="journal-prompts">
+                            <div class="prompt active">
+                                <p>
+                                    What lesson stood out most to you about
+                                    Eve’s encounter with the serpent and her
+                                    failure to resist?
+                                </p>
+                                <textarea
+                                    class="reflection-input"
+                                    placeholder="Write your thoughts here..."
+                                ></textarea>
+                            </div>
+                            <div class="prompt">
+                                <p>
+                                    Can you recall a time when you faced subtle
+                                    temptation that looked harmless? What did
+                                    you learn from it?
+                                </p>
+                                <textarea
+                                    class="reflection-input"
+                                    placeholder="Reflect on your experience and growth..."
+                                ></textarea>
+                            </div>
+                            <div class="prompt">
+                                <p>
+                                    What one practical step will you take this
+                                    week to guard your “garden” against the
+                                    enemy’s deception?
+                                </p>
+                                <textarea
+                                    class="reflection-input"
+                                    placeholder="Be specific with your plan..."
+                                ></textarea>
+                            </div>
+                            <div class="prompt-nav">
+                                <button class="prev-prompt" disabled>
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                                <span class="prompt-counter">1/3</span>
+                                <button class="next-prompt">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commitment Section -->
+                    <div class="commitment-section">
+                        <h3>Personal Commitment 📜🖊️</h3>
+                        <p>Based on today’s lesson, I commit to:</p>
+                        <input
+                            type="text"
+                            class="commitment-input"
+                            placeholder="e.g., Resisting the enemy’s lies with God’s Word..."
+                        />
+                        <button class="save-commitment">Make Commitment</button>
+                        <div class="saved-commitments">
+                            <h4>My Commitments 📂💬</h4>
+                            <ul class="commitment-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="application-summary" style="margin-top: 2rem">
+                    <h3>Summary & Challenge</h3>
+                    <p>
+                        From Eve’s divided attention, her addition to God’s
+                        command, and her eventual transgression, we learn that
+                        the enemy often comes subtly. Knowledge of God’s Word
+                        without obedience only opens doors for deception.
+                        Therefore, let us stay connected to the Holy Spirit, our
+                        pace-setter, and refuse to give room to the devil.
+                    </p>
+                    <ul>
+                        <li>
+                            Pray daily for discernment and strength to resist
+                            subtle temptations.
+                        </li>
+                        <li>
+                            Encourage a fellow believer to stay faithful and
+                            alert.
+                        </li>
+                        <li>
+                            Share one key lesson from this study with someone
+                            this week.
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Memory Verse:</b> “Be sober, be vigilant; because
+                        your adversary the devil, as a roaring lion, walketh
+                        about, seeking whom he may devour.” –
+                        <i>1 Peter 5:8</i>
+                    </p>
+                </div>
+            </div>
+
+            <link rel="stylesheet" href="theme.css" />
+            <div id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <h3>Speed Quiz Challenge 🎯</h3>
+                    <div class="speed-quiz-container">
+                        <div class="quiz-stats">
+                            <div class="timer">
+                                ⏱️ Time: <span id="timer">50</span>s
+                            </div>
+                            <div class="score">
+                                Score: <span id="speed-score">0</span>
+                            </div>
+                        </div>
+                        <div id="question-container" class="question-display">
+                            <h4 style="color: green">Get Ready!</h4>
+                            <p style="color: green">
+                                Answer quickly for bonus points!
+                            </p>
+                        </div>
+
+                        <div class="answer-buttons">
+                            <button class="speed-btn" onclick="checkAnswer(0)">
+                                A
+                            </button>
+                            <button class="speed-btn" onclick="checkAnswer(1)">
+                                B
+                            </button>
+                            <button class="speed-btn" onclick="checkAnswer(2)">
+                                C
+                            </button>
+                            <button class="speed-btn" onclick="checkAnswer(3)">
+                                D
+                            </button>
+                        </div>
+
+                        <div class="controls">
+                            <button
+                                onclick="startSpeedQuiz()"
+                                class="start-btn"
+                            >
+                                Start Quiz
+                            </button>
+                            <button
+                                onclick="resetSpeedQuiz()"
+                                class="reset-btn"
+                            >
+                                Reset
+                            </button>
+                        </div>
+
+                        <div id="feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <style>
+                    .quiz-container {
+                        padding: 15px;
+                        max-width: 100%;
+                    }
+
+                    .quiz-stats {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                        margin-bottom: 15px;
+                        font-size: 16px;
+                    }
+
+                    .question-display {
+                        margin: 15px 0;
+                        padding: 10px;
+                        border-radius: 8px;
+                        background: #f5f5f5;
+                        word-wrap: break-word;
+                    }
+
+                    .answer-buttons {
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 10px;
+                        margin: 15px 0;
+                    }
+
+                    .speed-btn {
+                        padding: 12px;
+                        font-size: 16px;
+                        border-radius: 8px;
+                        border: 2px solid #4a6da7;
+                        /* background: white; */
+                        min-height: 44px;
+                        touch-action: manipulation;
+                    }
+
+                    .controls {
+                        display: flex;
+                        gap: 10px;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                    }
+
+                    .start-btn,
+                    .reset-btn {
+                        padding: 12px 24px;
+                        font-size: 16px;
+                        border-radius: 8px;
+                        min-width: 120px;
+                        touch-action: manipulation;
+                    }
+
+                    .badge {
+                        padding: 8px 16px;
+                        margin: 10px 0;
+                        width: 100%;
+                        text-align: center;
+                        font-size: 14px;
+                    }
+
+                    .performance-chart-container {
+                        width: 100%;
+                        max-width: 100%;
+                        overflow-x: auto;
+                        margin-top: 15px;
+                    }
+
+                    @media (max-width: 480px) {
+                        .quiz-stats {
+                            font-size: 14px;
+                        }
+
+                        .speed-btn {
+                            padding: 10px;
+                            font-size: 14px;
+                        }
+
+                        .start-btn,
+                        .reset-btn {
+                            padding: 10px 20px;
+                            font-size: 14px;
+                            min-width: 100px;
+                        }
+                    }
+                </style>
+
+                <!-- Rest of your quiz JavaScript code remains the same -->
+                <script>
+                    const speedQuestions = [
+                        {
+                            q: "Who was described as the 'pace-setter' in the relationship between God and Adam’s family?",
+                            a: ["The serpent", "Adam", "God", "Eve"],
+                            correct: 2,
+                            match: 2, // C
+                        },
+                        {
+                            q: "What question did the serpent use to shift Eve’s attention?",
+                            a: [
+                                "Has God said…?",
+                                "Where is Adam?",
+                                "Do you know the garden?",
+                                "Why are you alone?",
+                            ],
+                            correct: 0,
+                            match: 0, // A
+                        },
+                        {
+                            q: "What mistake did Eve make when talking with the serpent?",
+                            a: [
+                                "She ignored him completely",
+                                "She rebuked him strongly",
+                                "She entertained his words and added to God’s command",
+                                "She walked away silently",
+                            ],
+                            correct: 2,
+                            match: 2, // C
+                        },
+                        {
+                            q: "What addition did Eve make to God’s original instruction?",
+                            a: [
+                                "She said they must not eat or touch the fruit",
+                                "She said they could eat freely without limit",
+                                "She claimed God told them to leave the garden",
+                                "She told the serpent to ask Adam directly",
+                            ],
+                            correct: 0,
+                            match: 0, // A
+                        },
+                        {
+                            q: "How did the serpent contradict God’s Word?",
+                            a: [
+                                "By saying they would surely not die",
+                                "By saying God had no authority",
+                                "By saying Adam was already wise",
+                                "By saying Eden was not real",
+                            ],
+                            correct: 0,
+                            match: 0, // A
+                        },
+                        {
+                            q: "According to the lesson, man was already created in God’s image. What did the fruit actually open their eyes to?",
+                            a: [
+                                "The beauty of the garden",
+                                "The knowledge of evil",
+                                "The names of animals",
+                                "The glory of heaven",
+                            ],
+                            correct: 1,
+                            match: 1, // B
+                        },
+                        {
+                            q: "Which three things did Eve see in the forbidden fruit?",
+                            a: [
+                                "Good for food, pleasant to the eyes, and able to make one wise",
+                                "Beautiful, soft, and delicious",
+                                "Strong, big, and colorful",
+                                "Rare, special, and holy",
+                            ],
+                            correct: 0,
+                            match: 0, // A
+                        },
+                        {
+                            q: "Which scripture summarizes these temptations: lust of the flesh, lust of the eyes, and pride of life?",
+                            a: [
+                                "Psalm 23:1",
+                                "1 John 2:16",
+                                "Genesis 1:27",
+                                "Romans 8:28",
+                            ],
+                            correct: 1,
+                            match: 1, // B
+                        },
+                        {
+                            q: "What was the immediate consequence after Adam and Eve ate the fruit?",
+                            a: [
+                                "They became angels",
+                                "Their eyes were opened and they realized they were naked",
+                                "They grew taller",
+                                "They received crowns of gold",
+                            ],
+                            correct: 1,
+                            match: 1, // B
+                        },
+                        {
+                            q: "What is the key conclusion of this lesson?",
+                            a: [
+                                "If we know and see the enemy coming, we can resist him",
+                                "The serpent was stronger than God",
+                                "God wanted man to fail",
+                                "We should never plant gardens",
+                            ],
+                            correct: 0,
+                            match: 0, // A
+                        },
+                    ];
+
+                    let currentQuestion = 0;
+                    let timeLeft = 50;
+                    let timer;
+                    let score = 0;
+                    let isQuizActive = false;
+                    let questionResults = [];
+
+                    // ... other functions stay the same until endQuiz() ...
+                    function getPerformanceBadge(score) {
+                        // Changed to use score instead of percentage
+                        if (score >= 150) {
+                            return `<div class="badge gold">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Grand Master of Tithing</span>
+                                </div>`;
+                        } else if (score >= 100) {
+                            return `<div class="badge silver">
+                                    <i class="fas fa-star"></i>
+                                    <span>Tithing Expert</span>
+                                </div>`;
+                        } else if (score >= 50) {
+                            return `<div class="badge bronze">
+                                    <i class="fas fa-award"></i>
+                                    <span>Tithing Scholar</span>
+                                </div>`;
+                        } else if (score >= 30) {
+                            return `<div class="badge beginner">
+                                    <i class="fas fa-seedling"></i>
+                                    <span>Tithing Student</span>
+                                </div>`;
+                        }
+                        return `<div class="badge beginner">
+                                <i class="fas fa-child"></i>
+                                <span>Tithing Beginner</span>
+                            </div>`;
+                    }
+
+                    function startSpeedQuiz() {
+                        if (isQuizActive) return;
+                        isQuizActive = true;
+                        score = 0;
+                        timeLeft = 100;
+                        currentQuestion = 0;
+                        questionResults = [];
+                        document.getElementById("speed-score").textContent =
+                            score;
+                        showQuestion();
+                        startTimer();
+                    }
+
+                    function showQuestion() {
+                        if (currentQuestion >= speedQuestions.length) {
+                            endQuiz();
+                            return;
+                        }
+                        const q = speedQuestions[currentQuestion];
+                        document.getElementById(
+                            "question-container"
+                        ).innerHTML = `
+                                <h4>Question ${currentQuestion + 1} of ${
+                            speedQuestions.length
+                        }:</h4>
+                                <p>${q.q}</p>
+                            `;
+                        document
+                            .querySelectorAll(".speed-btn")
+                            .forEach((btn, i) => {
+                                btn.textContent = q.a[i];
+                            });
+                    }
+
+                    function checkAnswer(choice) {
+                        if (!isQuizActive) return;
+                        const correct =
+                            speedQuestions[currentQuestion].correct === choice;
+                        const timebonus = Math.floor(timeLeft / 10);
+                        const pointsEarned = correct ? 10 + timebonus : 0;
+
+                        questionResults.push({
+                            question: currentQuestion + 1,
+                            correct: correct,
+                            points: pointsEarned,
+                            timeBonus: timebonus,
+                            match: speedQuestions[currentQuestion].match,
+                        });
+
+                        if (correct) {
+                            score += pointsEarned;
+                        }
+
+                        const feedback = document.getElementById("feedback");
+                        feedback.textContent = correct
+                            ? `Correct! +${pointsEarned} points`
+                            : "Wrong! Try the next question";
+                        feedback.className = `feedback ${
+                            correct ? "correct" : "wrong"
+                        }`;
+
+                        document.getElementById("speed-score").textContent =
+                            score;
+                        currentQuestion++;
+                        setTimeout(() => {
+                            feedback.textContent = "";
+                            showQuestion();
+                        }, 1000);
+                    }
+
+                    function startTimer() {
+                        timer = setInterval(() => {
+                            timeLeft--;
+                            document.getElementById("timer").textContent =
+                                timeLeft;
+                            if (timeLeft <= 0) endQuiz();
+                        }, 1000);
+                    }
+
+                    function createPerformanceChart() {
+                        const ctx = document.createElement("canvas");
+                        ctx.id = "performanceChart";
+                        ctx.style.marginTop = "20px";
+                        // Set minimum height for mobile
+                        ctx.style.minHeight = "300px"; // Added minimum height
+
+                        const labels = questionResults.map(
+                            (r) => `Q${r.question}`
+                        );
+                        const pointsData = questionResults.map((r) => r.points);
+                        const backgroundColors = questionResults.map(
+                            (r) =>
+                                r.correct
+                                    ? "rgba(75, 192, 192, 0.6)"
+                                    : "rgba(255, 0, 0, 0.6)" // Changed to pure red
+                        );
+                        const borderColors = questionResults.map(
+                            (r) =>
+                                r.correct
+                                    ? "rgba(75, 192, 192, 1)"
+                                    : "rgba(255, 0, 0, 1)" // Changed to pure red
+                        );
+
+                        new Chart(ctx, {
+                            type: "bar",
+                            data: {
+                                labels: labels,
+                                datasets: [
+                                    {
+                                        label: "Points per Question",
+                                        data: pointsData,
+                                        backgroundColor: backgroundColors,
+                                        borderColor: borderColors,
+                                        borderWidth: 1,
+                                    },
+                                ],
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                aspectRatio: 1,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: {
+                                            display: true,
+                                            text: "Points",
+                                        },
+                                    },
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: "Questions",
+                                        },
+                                    },
+                                },
+                                plugins: {
+                                    title: {
+                                        display: true,
+                                        text: "Performance Breakdown",
+                                    },
+                                    legend: {
+                                        display: false,
+                                    },
+                                },
+                            },
+                        });
+                        return ctx;
+                    }
+
+                    function endQuiz() {
+                        isQuizActive = false;
+                        clearInterval(timer);
+                        const questionsAttempted = currentQuestion;
+                        const correctAnswers = questionResults.filter(
+                            (r) => r.correct
+                        ).length;
+                        const scorePercentage = Math.round(
+                            (correctAnswers / speedQuestions.length) * 100
+                        );
+
+                        const container =
+                            document.getElementById("question-container");
+                        container.innerHTML = `
+                            <h4>Quiz Complete!</h4>
+                            ${getPerformanceBadge(score)}
+                            <p>Questions Attempted: ${questionsAttempted} of ${
+                            speedQuestions.length
+                        }</p>
+                            <p>Final Score: ${score} points</p>
+                            <p>Performance: ${scorePercentage}%</p>
+                            <p>Time Remaining: ${timeLeft}s</p>
+                            <p>${getScoreMessage(score)}</p>
+                            
+                            <div class="share-buttons">
+                                <button onclick="shareToWhatsApp()" class="share-btn whatsapp">
+                                    <i class="fab fa-whatsapp"></i> Share to WhatsApp
+                                </button>
+                                <button onclick="shareToFacebook()" class="share-btn facebook">
+                                    <i class="fab fa-facebook"></i> Share to Facebook
+                                </button>
+                            </div>
+
+                            <div class="performance-chart-container"></div>
+                        `;
+
+                        container
+                            .querySelector(".performance-chart-container")
+                            .appendChild(createPerformanceChart());
+
+                        // Add styles for share buttons
+                        const style = document.createElement("style");
+                        style.textContent = `
+                            .share-buttons {
+                                display: flex;
+                                gap: 10px;
+                                margin: 15px 0;
+                                justify-content: center;
+                            }
+                            .share-btn {
+                                padding: 10px 20px;
+                                border: none;
+                                border-radius: 5px;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                gap: 8px;
+                                color: white;
+                                font-size: 14px;
+                            }
+                            .whatsapp {
+                                background-color: #25D366;
+                            }
+                            .facebook {
+                                background-color: #1877F2;
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+
+                    function shareToWhatsApp() {
+                        const text = `🎯 Bible Quiz Result!\n
+                📊 My Score: ${score} points\n
+                ⭐ Performance: ${Math.round(
+                    (questionResults.filter((r) => r.correct).length /
+                        speedQuestions.length) *
+                        100
+                )}%\n
+                🎮 Try the quiz yourself at: ${window.location.href}`;
+
+                        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+                            text
+                        )}`;
+                        window.open(whatsappUrl, "_blank");
+                    }
+
+                    function shareToFacebook() {
+                        const text = `I scored ${score} points in the Bible Quiz! Can you beat my score?`;
+                        const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                            window.location.href
+                        )}&quote=${encodeURIComponent(text)}`;
+                        window.open(fbUrl, "_blank", "width=600,height=400");
+                    }
+
+                    // ... (keep remaining functions the same) ...
+                    function getScoreMessage(score) {
+                        if (score >= 150) {
+                            return "Outstanding! You have excellent knowledge of tithing principles!";
+                        } else if (score >= 100) {
+                            return "Great work! You understand tithing concepts well!";
+                        } else if (score >= 50) {
+                            return "Good effort! Keep studying to improve your understanding.";
+                        } else if (score >= 30) {
+                            return "Keep learning! Review the lesson materials for better understanding.";
+                        }
+                        return "Don't give up! Review the lesson and try again.";
+                    }
+
+                    function resetSpeedQuiz() {
+                        isQuizActive = false;
+                        clearInterval(timer);
+                        score = 0;
+                        timeLeft = 100;
+                        currentQuestion = 0;
+                        questionResults = [];
+                        document.getElementById("speed-score").textContent =
+                            "0";
+                        document.getElementById("timer").textContent = "100";
+                        document.getElementById("feedback").textContent = "";
+                        document.getElementById(
+                            "question-container"
+                        ).innerHTML = `
+                                <h4 style="color:green">Get Ready!</h4>
+                                <p style="color:green">Answer quickly for bonus points!</p>
+                            `;
+                    }
+
+                    // Initialize quiz on page load
+                    document.addEventListener("DOMContentLoaded", () => {
+                        resetSpeedQuiz();
+                    });
+                </script>
+            </div>
+
+            <link rel="stylesheet" href="prayer.css" />
+
+            <div id="prayer" class="tab-content">
+                <h2>
+                    Prayer Points – Victory Over the Enemy in the Garden 🙏✨
+                </h2>
+                <div class="prayer-section">
+                    <div class="prayer-points">
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Lord, thank You for being the true Pace-Setter
+                                in my life. Help me to always follow Your
+                                leading and not be deceived by strange voices.
+                                🙌
+                            </div>
+                        </div>
+
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Father, keep my attention fixed on You alone.
+                                Deliver me from divided attention that opens
+                                doors to deception. 👁️
+                            </div>
+                        </div>
+
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Lord, forgive me for every addition or
+                                subtraction I have made to Your Word. Help me to
+                                obey You exactly as You have spoken. ✨
+                            </div>
+                        </div>
+
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Lord, give me discernment to reject every
+                                contradiction to Your Word. May I never fall for
+                                the serpent’s lies. 🛡️
+                            </div>
+                        </div>
+
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Father, empower me to overcome the lust of the
+                                flesh, the lust of the eyes, and the pride of
+                                life. Let me walk in purity and humility. 🔥
+                            </div>
+                        </div>
+
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Lord, restore me from every consequence of sin.
+                                Cover me with the blood of Jesus and clothe me
+                                with Your righteousness. 🩸
+                            </div>
+                        </div>
+
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Holy Spirit, help me to abide continually in
+                                Your presence, where no serpent’s voice can
+                                overpower me. 🕊️
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart.js -->
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <script>
+                // Initialize Chart
+                const ctx = document
+                    .getElementById("tithingChart")
+                    .getContext("2d");
+                const tithingChart = new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+                        datasets: [
+                            {
+                                label: "Tithe Given",
+                                data: [0, 0, 0, 0],
+                                backgroundColor: "#4a6da7",
+                                borderColor: "#4a6da7",
+                                borderWidth: 1,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 1,
+                            },
+                        },
+                    },
+                });
+
+                // Update chart when checkboxes are clicked
+                function updateChart() {
+                    const weeks = ["week1", "week2", "week3", "week4"];
+                    const newData = weeks.map((id) =>
+                        document.getElementById(id).checked ? 1 : 0
+                    );
+                    tithingChart.data.datasets[0].data = newData;
+                    tithingChart.update();
+                }
+
+                // Update progress bar
+                function updateProgress() {
+                    const total = 7; // 4 weeks + 3 verses
+                    const checked = document.querySelectorAll(
+                        '#assignment input[type="checkbox"]:checked'
+                    ).length;
+                    const percent = (checked / total) * 100;
+
+                    document.getElementById("assignmentProgress").style.width =
+                        percent + "%";
+                    document.getElementById("progressText").textContent =
+                        Math.round(percent) + "% Complete";
+
+                    updateChart();
+                }
+
+                // Save reflection
+                function saveReflection() {
+                    const reflection =
+                        document.getElementById("reflectionText").value;
+                    localStorage.setItem("tithingReflection", reflection);
+                    alert("Reflection saved!");
+                }
+
+                // Load reflection on page load
+                document.addEventListener("DOMContentLoaded", () => {
+                    const saved = localStorage.getItem("tithingReflection");
+                    if (saved) {
+                        document.getElementById("reflectionText").value = saved;
+                    }
+                });
+            </script>
+
+            <!-- Add this modal for Bible versions -->
+            <div id="verse-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="verse-reference"></h2>
+                    <div class="version-tab">
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('KJV')"
+                        >
+                            KJV
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('NKJV')"
+                        >
+                            NKJV
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('NIV')"
+                        >
+                            NIV
+                        </button>
+                        <!-- <button
+                            class="version-btn"
+                            onclick="showVersion('NIV')"
+                        >
+                            NIV
+                        </button> -->
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('ESV')"
+                        >
+                            ESV
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('AMP')"
+                        >
+                            AMP
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('NLT')"
+                        >
+                            NLT
+                        </button>
+                    </div>
+                    <div id="verse-text"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Replace your existing font controls with this -->
+        <div class="font-controls">
+            <button
+                onclick="adjustFontSize(-1)"
+                aria-label="Decrease font size"
+            >
+                <i class="fas fa-minus"></i>
+            </button>
+            <span class="font-size">16px</span>
+            <button onclick="adjustFontSize(1)" aria-label="Increase font size">
+                <i class="fas fa-plus"></i>
+            </button>
+            <select
+                class="font-family-select"
+                onchange="changeFont(this.value)"
+            >
+                <option value="'Segoe UI', sans-serif">Default</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Times New Roman', serif">
+                    Times New Roman
+                </option>
+                <option value="'Comic Sans MS', cursive">Comic Sans</option>
+            </select>
+        </div>
+
+        <script
+            src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"
+        ></script>
+
+        <script>
+            $(function () {
+                let tab = $("tab");
+                tab.click(function () {
+                    alert;
+                });
+            });
+        </script>
+
+        <script>
+            // Loading Screen
+            window.addEventListener("load", function () {
+                setTimeout(() => {
+                    document.querySelector(".loader-container").style.display =
+                        "none";
+                }, 2000);
+            });
+
+            // // Tab Functionality
+            function openTab(tabName) {
+                const tabContents =
+                    document.getElementsByClassName("tab-content");
+                const tabButtons = document.getElementsByClassName("tab-btn");
+                const spinner = document.getElementById("tab-spinner");
+
+                for (let content of tabContents) {
+                    content.classList.remove("active");
+                    content.style.display = "none";
+                }
+
+                for (let button of tabButtons) {
+                    button.classList.remove("active");
+                }
+
+                document.getElementById(tabName).classList.add("active");
+                event.currentTarget.classList.add("active");
+
+                spinner.style.display = "flex";
+
+                setTimeout(() => {
+                    // Hide spinner
+                    spinner.style.display = "none";
+
+                    // Show selected tab content
+                    const selectedTab = document.getElementById(tabName);
+                    selectedTab.style.display = "block";
+
+                    // Trigger a reflow before adding the active class for animation
+                    void selectedTab.offsetWidth;
+
+                    // Add active class to fade in the content
+                    selectedTab.classList.add("active");
+
+                    // Update progress if needed
+                    updateProgress();
+                }, 800); // Adjust loading time as needed (800ms)
+            }
+
+            // Theme Toggle
+
+            function toggleTheme() {
+                document.body.classList.toggle("dark-mode");
+                const icon = document.querySelector(".theme-toggle i");
+                icon.classList.toggle("fa-moon");
+                icon.classList.toggle("fa-sun");
+            }
+
+            // Add these functions to your existing JavaScript
+
+            function showBibleVersions(reference) {
+                const modal = document.getElementById("verse-modal");
+                const verseRef = document.getElementById("verse-reference");
+                verseRef.textContent = reference;
+                modal.style.display = "block";
+                document.body.classList.add("modal-open");
+                showVersion(preferredVersion);
+            }
+
+            const bibleVerses = {
+                "Ezekiel 18:4": {
+                    KJV: "<b>4</b> Behold, all souls are mine; as the soul of the father, so also the soul of the son is mine: the soul that sinneth, it shall die.",
+                    NKJV: "<b>4</b> Behold, all souls are Mine; The soul of the father As well as the soul of the son is Mine; The soul who sins shall die.",
+                    NIV: "<b>4</b> For everyone belongs to me, the parent as well as the child—both alike belong to me. The one who sins is the one who will die.",
+                    ESV: "<b>4</b> Behold, all souls are mine; the soul of the father as well as the soul of the son is mine: the soul who sins shall die.",
+                    AMP: "<b>4</b> Behold, all souls are Mine; The soul of the father as well as the soul of the son is Mine. The soul who sins will die.",
+                    NLT: "<b>4</b> For all people are mine to judge—both parents and children alike. And this is my rule: The person who sins is the one who will die.",
+                },
+                "Genesis 3:1-8": {
+                    KJV: "<b>1</b> Now the serpent was more subtil than any beast of the field which the Lord God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden? <b>2</b> And the woman said unto the serpent, We may eat of the fruit of the trees of the garden: <b>3</b> But of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die. <b>4</b> And the serpent said unto the woman, Ye shall not surely die: <b>5</b> For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil. <b>6</b> And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat. <b>7</b> And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons. <b>8</b> And they heard the voice of the Lord God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the Lord God amongst the trees of the garden.",
+                    NKJV: "<b>1</b> Now the serpent was more cunning than any beast of the field which the Lord God had made. And he said to the woman, “Has God indeed said, ‘You shall not eat of every tree of the garden’?” <b>2</b> And the woman said to the serpent, “We may eat the fruit of the trees of the garden; <b>3</b> but of the fruit of the tree which is in the midst of the garden, God has said, ‘You shall not eat it, nor shall you touch it, lest you die.’” <b>4</b> Then the serpent said to the woman, “You will not surely die. <b>5</b> For God knows that in the day you eat of it your eyes will be opened, and you will be like God, knowing good and evil.” <b>6</b> So when the woman saw that the tree was good for food, that it was pleasant to the eyes, and a tree desirable to make one wise, she took of its fruit and ate. She also gave to her husband with her, and he ate. <b>7</b> Then the eyes of both of them were opened, and they knew that they were naked; and they sewed fig leaves together and made themselves coverings. <b>8</b> And they heard the sound of the Lord God walking in the garden in the cool of the day, and Adam and his wife hid themselves from the presence of the Lord God among the trees of the garden.",
+                    NIV: "<b>1</b> Now the serpent was more crafty than any of the wild animals the Lord God had made. He said to the woman, “Did God really say, ‘You must not eat from any tree in the garden’?” <b>2</b> The woman said to the serpent, “We may eat fruit from the trees in the garden, <b>3</b> but God did say, ‘You must not eat fruit from the tree that is in the middle of the garden, and you must not touch it, or you will die.’” <b>4</b> “You will not certainly die,” the serpent said to the woman. <b>5</b> “For God knows that when you eat from it your eyes will be opened, and you will be like God, knowing good and evil.” <b>6</b> When the woman saw that the fruit of the tree was good for food and pleasing to the eye, and also desirable for gaining wisdom, she took some and ate it. She also gave some to her husband, who was with her, and he ate it. <b>7</b> Then the eyes of both of them were opened, and they realized they were naked; so they sewed fig leaves together and made coverings for themselves. <b>8</b> Then the man and his wife heard the sound of the Lord God as he was walking in the garden in the cool of the day, and they hid from the Lord God among the trees of the garden.",
+                    ESV: "<b>1</b> Now the serpent was more crafty than any other beast of the field that the Lord God had made. He said to the woman, “Did God actually say, ‘You shall not eat of any tree in the garden’?” <b>2</b> And the woman said to the serpent, “We may eat of the fruit of the trees in the garden, <b>3</b> but God said, ‘You shall not eat of the fruit of the tree that is in the midst of the garden, neither shall you touch it, lest you die.’” <b>4</b> But the serpent said to the woman, “You will not surely die. <b>5</b> For God knows that when you eat of it your eyes will be opened, and you will be like God, knowing good and evil.” <b>6</b> So when the woman saw that the tree was good for food, and that it was a delight to the eyes, and that the tree was to be desired to make one wise, she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate. <b>7</b> Then the eyes of both were opened, and they knew that they were naked. And they sewed fig leaves together and made themselves loincloths. <b>8</b> And they heard the sound of the Lord God walking in the garden in the cool of the day, and the man and his wife hid themselves from the presence of the Lord God among the trees of the garden.",
+                    AMP: "<b>1</b> Now the serpent was more crafty (subtle, skilled in deceit) than any living creature of the field which the Lord God had made. And the serpent (Satan) said to the woman, “Can it really be that God has said, ‘You shall not eat from any tree of the garden’?” <b>2</b> And the woman said to the serpent, “We may eat fruit from the trees of the garden, <b>3</b> except the fruit from the tree which is in the middle of the garden. God said, ‘You shall not eat from it nor touch it, otherwise you will die.’” <b>4</b> But the serpent said to the woman, “You certainly will not die! <b>5</b> For God knows that on the day you eat from it your eyes will be opened [that is, you will have greater awareness], and you will be like God, knowing [the difference between] good and evil.” <b>6</b> And when the woman saw that the tree was good for food, and that it was delightful to look at, and a tree to be desired to make one wise and insightful, she took some of its fruit and ate; and she also gave some to her husband with her, and he ate. <b>7</b> Then the eyes of the two of them were opened [that is, their awareness increased], and they knew that they were naked; and they fastened fig leaves together and made themselves coverings. <b>8</b> And they heard the sound of the Lord God walking in the garden in the cool [afternoon breeze] of the day, so the man and his wife hid and kept themselves hidden from the presence of the Lord God among the trees of the garden.",
+                    NLT: "<b>1</b> The serpent was the shrewdest of all the wild animals the Lord God had made. One day he asked the woman, “Did God really say you must not eat the fruit from any of the trees in the garden?” <b>2</b> “Of course we may eat fruit from the trees in the garden,” the woman replied. <b>3</b> “It’s only the fruit from the tree in the middle of the garden that we are not allowed to eat. God said, ‘You must not eat it or even touch it; if you do, you will die.’” <b>4</b> “You won’t die!” the serpent replied to the woman. <b>5</b> “God knows that your eyes will be opened as soon as you eat it, and you will be like God, knowing both good and evil.” <b>6</b> The woman was convinced. She saw that the tree was beautiful and its fruit looked delicious, and she wanted the wisdom it would give her. So she took some of the fruit and ate it. Then she gave some to her husband, who was with her, and he ate it, too. <b>7</b> At that moment their eyes were opened, and they suddenly felt shame at their nakedness. So they sewed fig leaves together to cover themselves. <b>8</b> When the cool evening breezes were blowing, the man and his wife heard the Lord God walking about in the garden. So they hid from the Lord God among the trees.",
+                },
+                "Genesis 2:8": {
+                    KJV: "<b>8</b> And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed.",
+
+                    NKJV: "<b>8</b> The Lord God planted a garden eastward in Eden, and there He put the man whom He had formed.",
+
+                    NIV: "<b>8</b> Now the Lord God had planted a garden in the east, in Eden; and there he put the man he had formed.",
+
+                    ESV: "<b>8</b> And the Lord God planted a garden in Eden, in the east, and there he put the man whom he had formed.",
+
+                    AMP: "<b>8</b> And the Lord God planted a garden (oasis) in Eden, in the east; and there He put the man whom He had formed (created).",
+
+                    NLT: "<b>8</b> Then the Lord God planted a garden in Eden in the east, and there he placed the man he had made.",
+                },
+                "Genesis 3:15": {
+                    KJV: "<b>15</b> And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.",
+                    NKJV: "<b>15</b> And I will put enmity Between you and the woman, And between your seed and her Seed; He shall bruise your head, And you shall bruise His heel.",
+                    NIV: "<b>15</b> And I will put enmity between you and the woman, and between your offspring and hers; he will crush your head, and you will strike his heel.",
+                    ESV: "<b>15</b> I will put enmity between you and the woman, and between your offspring and her offspring; he shall bruise your head, and you shall bruise his heel.",
+                    AMP: "<b>15</b> And I will put enmity (open hostility) Between you and the woman, And between your seed (offspring) and her Seed; He shall [fatally] bruise your head, And you shall [only] bruise His heel.",
+                    NLT: "<b>15</b> And I will cause hostility between you and the woman, and between your offspring and her offspring. He will strike your head, and you will strike his heel.",
+                },
+                "Genesis 3:1": {
+                    KJV: "<b>1</b> Now the serpent was more subtil than any beast of the field which the Lord God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden?",
+                    NKJV: "<b>1</b> Now the serpent was more cunning than any beast of the field which the Lord God had made. And he said to the woman, “Has God indeed said, ‘You shall not eat of every tree of the garden’?”",
+                    NIV: "<b>1</b> Now the serpent was more crafty than any of the wild animals the Lord God had made. He said to the woman, “Did God really say, ‘You must not eat from any tree in the garden’?”",
+                    ESV: "<b>1</b> Now the serpent was more crafty than any other beast of the field that the Lord God had made. He said to the woman, “Did God actually say, ‘You shall not eat of any tree in the garden’?”",
+                    AMP: "<b>1</b> Now the serpent was more crafty (subtle, skilled in deceit) than any living creature of the field which the Lord God had made. And the serpent (Satan) said to the woman, “Can it really be that God has said, ‘You shall not eat from any tree of the garden’?”",
+                    NLT: "<b>1</b> The serpent was the shrewdest of all the wild animals the Lord God had made. One day he asked the woman, “Did God really say you must not eat the fruit from any of the trees in the garden?”",
+                },
+                "Genesis 3:2": {
+                    KJV: "<b>2</b> And the woman said unto the serpent, We may eat of the fruit of the trees of the garden:",
+                    NKJV: "<b>2</b> And the woman said to the serpent, “We may eat the fruit of the trees of the garden;",
+                    NIV: "<b>2</b> The woman said to the serpent, “We may eat fruit from the trees in the garden,",
+                    ESV: "<b>2</b> And the woman said to the serpent, “We may eat of the fruit of the trees in the garden,",
+                    AMP: "<b>2</b> And the woman said to the serpent, “We may eat fruit from the trees of the garden,",
+                    NLT: "<b>2</b> “Of course we may eat fruit from the trees in the garden,” the woman replied.",
+                },
+                "Genesis 3:2-3": {
+                    KJV: "<b>2</b> And the woman said unto the serpent, We may eat of the fruit of the trees of the garden: <b>3</b> But of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die.",
+                    NKJV: "<b>2</b> And the woman said to the serpent, “We may eat the fruit of the trees of the garden; <b>3</b> but of the fruit of the tree which is in the midst of the garden, God has said, ‘You shall not eat it, nor shall you touch it, lest you die.’”",
+                    NIV: "<b>2</b> The woman said to the serpent, “We may eat fruit from the trees in the garden, <b>3</b> but God did say, ‘You must not eat fruit from the tree that is in the middle of the garden, and you must not touch it, or you will die.’”",
+                    ESV: "<b>2</b> And the woman said to the serpent, “We may eat of the fruit of the trees in the garden, <b>3</b> but God said, ‘You shall not eat of the fruit of the tree that is in the midst of the garden, neither shall you touch it, lest you die.’”",
+                    AMP: "<b>2</b> And the woman said to the serpent, “We may eat fruit from the trees of the garden, <b>3</b> except the fruit from the tree which is in the middle of the garden. God said, ‘You shall not eat from it nor touch it, otherwise you will die.’”",
+                    NLT: "<b>2</b> “Of course we may eat fruit from the trees in the garden,” the woman replied. <b>3</b> “It’s only the fruit from the tree in the middle of the garden that we are not allowed to eat. God said, ‘You must not eat it or even touch it; if you do, you will die.’”",
+                },
+                "Genesis 3:4-5": {
+                    KJV: "<b>4</b> And the serpent said unto the woman, Ye shall not surely die: <b>5</b> For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.",
+                    NKJV: "<b>4</b> Then the serpent said to the woman, “You will not surely die. <b>5</b> For God knows that in the day you eat of it your eyes will be opened, and you will be like God, knowing good and evil.”",
+                    NIV: "<b>4</b> “You will not certainly die,” the serpent said to the woman. <b>5</b> “For God knows that when you eat from it your eyes will be opened, and you will be like God, knowing good and evil.”",
+                    ESV: "<b>4</b> But the serpent said to the woman, “You will not surely die. <b>5</b> For God knows that when you eat of it your eyes will be opened, and you will be like God, knowing good and evil.”",
+                    AMP: "<b>4</b> But the serpent said to the woman, “You certainly will not die! <b>5</b> For God knows that on the day you eat from it your eyes will be opened [that is, you will have greater awareness], and you will be like God, knowing [the difference between] good and evil.”",
+                    NLT: "<b>4</b> “You won’t die!” the serpent replied to the woman. <b>5</b> “God knows that your eyes will be opened as soon as you eat it, and you will be like God, knowing both good and evil.”",
+                },
+
+                "Genesis 1:26-27": {
+                    KJV: "<b>26</b> And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth. <b>27</b> So God created man in his own image, in the image of God created he him; male and female created he them.",
+                    NKJV: "<b>26</b> Then God said, “Let Us make man in Our image, according to Our likeness; let them have dominion over the fish of the sea, over the birds of the air, and over the cattle, over all the earth and over every creeping thing that creeps on the earth.” <b>27</b> So God created man in His own image; in the image of God He created him; male and female He created them.",
+                    NIV: "<b>26</b> Then God said, “Let us make mankind in our image, in our likeness, so that they may rule over the fish in the sea and the birds in the sky, over the livestock and all the wild animals, and over all the creatures that move along the ground.” <b>27</b> So God created mankind in his own image, in the image of God he created them; male and female he created them.",
+                    ESV: "<b>26</b> Then God said, “Let us make man in our image, after our likeness. And let them have dominion over the fish of the sea and over the birds of the heavens and over the livestock and over all the earth and over every creeping thing that creeps on the earth.” <b>27</b> So God created man in his own image, in the image of God he created him; male and female he created them.",
+                    AMP: "<b>26</b> Then God said, “Let Us (Father, Son, Holy Spirit) make man in Our image, according to Our likeness [not physical, but a spiritual personality and moral likeness]; and let them have complete authority over the fish of the sea, the birds of the air, the cattle, and over the entire earth, and over everything that creeps and crawls on the earth.” <b>27</b> So God created man in His own image, in the image and likeness of God He created him; male and female He created them.",
+                    NLT: "<b>26</b> Then God said, “Let us make human beings in our image, to be like us. They will reign over the fish in the sea, the birds in the sky, the livestock, all the wild animals on the earth, and the small animals that scurry along the ground.” <b>27</b> So God created human beings in his own image. In the image of God he created them; male and female he created them.",
+                },
+
+                "Psalm 82:6": {
+                    KJV: "<b>6</b> I have said, Ye are gods; and all of you are children of the most High.",
+                    NKJV: "<b>6</b> I said, “You are gods, And all of you are children of the Most High.",
+                    NIV: "<b>6</b> “I said, ‘You are “gods”; you are all sons of the Most High.’",
+                    ESV: "<b>6</b> I said, “You are gods, sons of the Most High, all of you;",
+                    AMP: "<b>6</b> I said, “You are gods; Indeed, all of you are sons of the Most High.",
+                    NLT: "<b>6</b> I say, ‘You are gods; you are all children of the Most High.",
+                },
+                "Genesis 3:6-8": {
+                    KJV: "<b>6</b> And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat. <b>7</b> And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons. <b>8</b> And they heard the voice of the Lord God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the Lord God amongst the trees of the garden.",
+                    NKJV: "<b>6</b> So when the woman saw that the tree was good for food, that it was pleasant to the eyes, and a tree desirable to make one wise, she took of its fruit and ate. She also gave to her husband with her, and he ate. <b>7</b> Then the eyes of both of them were opened, and they knew that they were naked; and they sewed fig leaves together and made themselves coverings. <b>8</b> And they heard the sound of the Lord God walking in the garden in the cool of the day, and Adam and his wife hid themselves from the presence of the Lord God among the trees of the garden.",
+                    NIV: "<b>6</b> When the woman saw that the fruit of the tree was good for food and pleasing to the eye, and also desirable for gaining wisdom, she took some and ate it. She also gave some to her husband, who was with her, and he ate it. <b>7</b> Then the eyes of both of them were opened, and they realized they were naked; so they sewed fig leaves together and made coverings for themselves. <b>8</b> Then the man and his wife heard the sound of the Lord God as he was walking in the garden in the cool of the day, and they hid from the Lord God among the trees of the garden.",
+                    ESV: "<b>6</b> So when the woman saw that the tree was good for food, and that it was a delight to the eyes, and that the tree was to be desired to make one wise, she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate. <b>7</b> Then the eyes of both were opened, and they knew that they were naked. And they sewed fig leaves together and made themselves loincloths. <b>8</b> And they heard the sound of the Lord God walking in the garden in the cool of the day, and the man and his wife hid themselves from the presence of the Lord God among the trees of the garden.",
+                    AMP: "<b>6</b> And when the woman saw that the tree was good for food, and that it was delightful to look at, and a tree to be desired to make one wise and insightful, she took some of its fruit and ate; and she also gave some to her husband with her, and he ate. <b>7</b> Then the eyes of the two of them were opened [that is, their awareness increased], and they knew that they were naked; and they fastened fig leaves together and made themselves coverings. <b>8</b> And they heard the sound of the Lord God walking in the garden in the cool [afternoon breeze] of the day, so the man and his wife hid and kept themselves hidden from the presence of the Lord God among the trees of the garden.",
+                    NLT: "<b>6</b> The woman was convinced. She saw that the tree was beautiful and its fruit looked delicious, and she wanted the wisdom it would give her. So she took some of the fruit and ate it. Then she gave some to her husband, who was with her, and he ate it, too. <b>7</b> At that moment their eyes were opened, and they suddenly felt shame at their nakedness. So they sewed fig leaves together to cover themselves. <b>8</b> When the cool evening breezes were blowing, the man and his wife heard the Lord God walking about in the garden. So they hid from the Lord God among the trees.",
+                },
+                "1 John 2:16": {
+                    KJV: "<b>16</b> For all that is in the world, the lust of the flesh, and the lust of the eyes, and the pride of life, is not of the Father, but is of the world.",
+                    NKJV: "<b>16</b> For all that is in the world—the lust of the flesh, the lust of the eyes, and the pride of life—is not of the Father but is of the world.",
+                    NIV: "<b>16</b> For everything in the world—the lust of the flesh, the lust of the eyes, and the pride of life—comes not from the Father but from the world.",
+                    ESV: "<b>16</b> For all that is in the world—the desires of the flesh and the desires of the eyes and pride of life—is not from the Father but is from the world.",
+                    AMP: "<b>16</b> For all that is in the world—the lust and sensual craving of the flesh and the lust and longing of the eyes and the boastful pride of life [pretentious confidence in one’s resources or in the stability of earthly things]—these do not come from the Father, but are from the world.",
+                    NLT: "<b>16</b> For the world offers only a craving for physical pleasure, a craving for everything we see, and pride in our achievements and possessions. These are not from the Father, but are from this world.",
+                },
+                "pace-setter": {
+                    KJV: "<h3>Pace Setter</h3>God is the one who goes first, shows the way, and sets the example for Adam’s family to follow. <br> Think of it like this. A father teaching his little child to walk. \n The father takes the first step, shows the direction, and moves at a pace the child can follow. \n The child doesn’t decide the way or the speed—the father does.\n The child’s job is just to hold the father’s hand and walk after him.",
+                },
+                "contra-iction": {
+                    KJV: "<h3>Contradiction</h3>So a contradiction to God’s Word is when the enemy or man rejects, twists, or speaks the opposite of what God has already said. <ul><li>God’s Word: “In the day you eat, you will die.”</li></ul>",
+                },
+                "turn-of-events": {
+                    KJV:
+                        "<h3>Turn of Events:</h3>" +
+                        "<p>When we say “a turn of events”, we mean that something happened that caused things to take a new direction.</p>" +
+                        "<p>In the Garden of Eden, everything was originally in perfect order:</p>" +
+                        "<ul>" +
+                        "<li>Adam and Eve lived in peace.</li>" +
+                        "<li>They enjoyed fellowship with God.</li>" +
+                        "<li>There was no fear, shame, or confusion.<br></li></ul>" +
+                        "<p>But when the enemy entered the garden, he introduced something new—doubt against God’s Word. That was the beginning of a turn of events:</p>" +
+                        "<ul><li>Instead of peace, there was now confusion.</li>" +
+                        "<li>Instead of obedience, there came disobedience.</li>" +
+                        "<li>Instead of innocence, guilt and shame entered.</li>" +
+                        "<li>Instead of life, the shadow of death and separation from God appeared.</li></ul>",
+                },
+            };
+
+            // Replace the existing showVersion function
+
+            function showVersion(version) {
+                const reference =
+                    document.getElementById("verse-reference").textContent;
+                const verseText = document.getElementById("verse-text");
+
+                // Show loader
+                verseText.innerHTML =
+                    '<div class="verse-loader"><i class="fas fa-spinner fa-2x"></i></div>';
+
+                // Simulate loading time and show verse
+                setTimeout(() => {
+                    if (bibleVerses[reference]) {
+                        verseText.innerHTML = `<p class="verse-text">${bibleVerses[reference][version]}</p>`;
+                        // Add show class after a brief delay to trigger fade-in
+                        setTimeout(() => {
+                            document
+                                .querySelector(".verse-text")
+                                .classList.add("show");
+                        }, 100);
+                    } else {
+                        verseText.innerHTML =
+                            "<p>Verse not found in database.</p>";
+                    }
+
+                    // Update active button
+                    document.querySelectorAll(".version-btn").forEach((btn) => {
+                        btn.classList.remove("active");
+                        if (btn.textContent === version)
+                            btn.classList.add("active");
+                    });
+                }, 500); // Half second loading time
+            }
+
+            // Close modal when clicking the X or outside
+            document.querySelector(".close").onclick = function () {
+                document.getElementById("verse-modal").style.display = "none";
+                document.body.classList.remove("modal-open");
+            };
+
+            window.onclick = function (event) {
+                const modal = document.getElementById("verse-modal");
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                    document.body.classList.remove("modal-open");
+                }
+            };
+
+            function checkQuiz() {
+                const answers = {
+                    q1: "a", // Malachi 3:10
+                    q2: "b", // Time of Melchizedek and Abraham
+                    q3: "a", // No, it predates the Law of Moses
+                    q4: "c", // Christ
+                    q5: "a", // Hebrews 7:6-8
+                    q6: "a", // To support Melchizedek's priesthood
+                };
+
+                let score = 0;
+                let total = Object.keys(answers).length;
+                let resultsHTML = "<h3>📊 Quiz Results</h3><ul>";
+
+                for (let key in answers) {
+                    const selected = document.querySelector(
+                        `input[name="${key}"]:checked`
+                    );
+                    if (selected) {
+                        if (selected.value === answers[key]) {
+                            score++;
+                            resultsHTML += `<li>Question ${key.slice(
+                                1
+                            )}: ✅ Correct</li>`;
+                        } else {
+                            resultsHTML += `<li>Question ${key.slice(
+                                1
+                            )}: ❌ Incorrect</li>`;
+                        }
+                    } else {
+                        resultsHTML += `<li>Question ${key.slice(
+                            1
+                        )}: ⚠️ Not answered</li>`;
+                    }
+                }
+
+                resultsHTML += `</ul>`;
+
+                // Calculate percentage and add appropriate styling
+                const percentage = Math.round((score / total) * 100);
+                let scoreClass = "";
+                let message = "";
+
+                if (percentage >= 80) {
+                    scoreClass = "score-excellent";
+                    message =
+                        "🎉 Excellent work! You have a strong understanding of biblical tithing.";
+                } else if (percentage >= 60) {
+                    scoreClass = "score-good";
+                    message =
+                        "👍 Good job! You have a solid foundation, but consider reviewing some concepts.";
+                } else {
+                    scoreClass = "score-needs-improvement";
+                    message =
+                        "📚 Keep studying! Review the lesson materials to strengthen your understanding.";
+                }
+
+                resultsHTML += `<div class="score-summary ${scoreClass}">
+                            <strong>Your Score: ${score} out of ${total} (${percentage}%)</strong>
+                            <br><br>${message}
+                        </div>`;
+
+                const resultsDiv = document.getElementById("quiz-results");
+                resultsDiv.innerHTML = resultsHTML;
+                resultsDiv.classList.add("show");
+                resultsDiv.scrollIntoView({ behavior: "smooth" });
+            }
+
+            let progress = 0;
+            const totalSections = 5; // Number of tabs
+
+            function updateProgress(increment = true) {
+                if (increment) {
+                    progress = Math.min(100, progress + 100 / totalSections);
+                }
+                const progressBar = document.querySelector(".progress");
+                const progressText = document.querySelector(".progress-text");
+                progressBar.style.width = `${progress}%`;
+                progressText.textContent = `${Math.round(progress)}% Complete`;
+
+                if (progress >= 100) {
+                    showToast(
+                        "Congratulations! You've completed the lesson! 🎉"
+                    );
+                }
+            }
+
+            function showToast(message) {
+                const toast = document.createElement("div");
+                toast.className = "toast";
+                toast.textContent = message;
+                document.body.appendChild(toast);
+
+                // Trigger reflow
+                toast.offsetHeight;
+
+                // Show toast
+                toast.style.opacity = "1";
+
+                // Hide after 3 seconds
+                setTimeout(() => {
+                    toast.style.opacity = "0";
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // Add interaction tracking to tab switching
+            const originalOpenTab = openTab;
+            openTab = function (tabName) {
+                originalOpenTab(tabName);
+                updateProgress();
+
+                // Add animation to questions
+                if (tabName === "quiz") {
+                    document.querySelectorAll(".question").forEach((q, i) => {
+                        setTimeout(() => q.classList.add("show"), i * 200);
+                    });
+                }
+            };
+
+            // Save progress to localStorage
+            function saveProgress() {
+                localStorage.setItem("lessonProgress", progress);
+                showToast("Progress saved! 💾");
+            }
+
+            // Load saved progress
+            window.addEventListener("load", () => {
+                const savedProgress = localStorage.getItem("lessonProgress");
+                if (savedProgress) {
+                    progress = parseFloat(savedProgress);
+                    updateProgress(false);
+                }
+            });
+
+            // Share functionality
+            function shareLesson() {
+                if (navigator.share) {
+                    navigator
+                        .share({
+                            title: "Sunday School Lesson",
+                            text: "Check out this lesson on Real Christian Clothing!",
+                            url: window.location.href,
+                        })
+                        .then(() => showToast("Shared successfully! 🙌"))
+                        .catch(() => showToast("Sharing failed"));
+                } else {
+                    showToast("Sharing not supported on this device");
+                }
+            }
+
+            // Scroll to top
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                });
+            }
+
+            // Add to your existing JavaScript
+
+            let preferredVersion =
+                localStorage.getItem("preferredVersion") || "KJV";
+
+            function changeDefaultVersion(version) {
+                preferredVersion = version;
+                localStorage.setItem("preferredVersion", version);
+                showVersion(version);
+                showToast(`Default Bible version changed to ${version}`);
+            }
+
+            // Update the showBibleVersions function
+
+            // Load preferred version on startup
+            window.addEventListener("load", () => {
+                const savedVersion = localStorage.getItem("preferredVersion");
+                if (savedVersion) {
+                    preferredVersion = savedVersion;
+                    document.querySelectorAll(".version-btn").forEach((btn) => {
+                        btn.classList.remove("active");
+                        if (btn.textContent === preferredVersion)
+                            btn.classList.add("active");
+                    });
+                }
+            });
+
+            // Add this to your existing <script> section
+            let currentFontSize =
+                parseInt(localStorage.getItem("preferredFontSize")) || 16;
+
+            function adjustFontSize(delta) {
+                // Adjust font size with limits
+                currentFontSize = Math.min(
+                    Math.max(currentFontSize + delta, 12),
+                    24
+                );
+
+                // Update CSS variable
+                document.documentElement.style.setProperty(
+                    "--font-size",
+                    `${currentFontSize}px`
+                );
+
+                // Update display
+                document.querySelector(
+                    ".font-size"
+                ).textContent = `${currentFontSize}px`;
+
+                // Save to localStorage
+                localStorage.setItem("preferredFontSize", currentFontSize);
+            }
+
+            // Initialize font size on page load
+            window.addEventListener("load", () => {
+                // Set initial font size
+                document.documentElement.style.setProperty(
+                    "--font-size",
+                    `${currentFontSize}px`
+                );
+                document.querySelector(
+                    ".font-size"
+                ).textContent = `${currentFontSize}px`;
+
+                // Add scalable-text class to all text elements
+                document
+                    .querySelectorAll(
+                        "p, h1, h2, h3, h4, h5, h6, li, blockquote, label, button, input, textarea, .tab-btn, .verse-text, .options label"
+                    )
+                    .forEach((el) => el.classList.add("scalable-text"));
+            });
+
+            function changeFont(fontFamily) {
+                document.body.style.fontFamily = fontFamily;
+                // Save preference
+                localStorage.setItem("preferredFont", fontFamily);
+            }
+
+            // Load saved preferences
+            window.addEventListener("load", () => {
+                const savedFontSize = localStorage.getItem("preferredFontSize");
+                if (savedFontSize) {
+                    currentFontSize = parseInt(savedFontSize);
+                    adjustFontSize(0);
+                }
+
+                const savedFont = localStorage.getItem("preferredFont");
+                if (savedFont) {
+                    document.body.style.fontFamily = savedFont;
+                    document.querySelector(".font-family-select").value =
+                        savedFont;
+                }
+            });
+
+            // Add CSS Variable for scaling
+            document.documentElement.style.setProperty(
+                "--content-scale",
+                "100%"
+            );
+
+            // Update content elements to use the scale
+            document
+                .querySelectorAll(
+                    ".tab-content, .memory-verse, .reflection-notes"
+                )
+                .forEach((el) => {
+                    el.classList.add("adjustable-content");
+                    el.style.fontSize =
+                        "calc(1rem * var(--content-scale) / 100)";
+                });
+
+            // Add to your existing <script> section
+            document.addEventListener("DOMContentLoaded", () => {
+                // Love Meter functionality
+                const loveSlider = document.querySelector(".love-slider");
+                const ratingValue = document.querySelector(".rating-value");
+                const ratingFeedback =
+                    document.querySelector(".rating-feedback");
+
+                if (loveSlider) {
+                    loveSlider.addEventListener("input", () => {
+                        const value = loveSlider.value;
+                        ratingValue.textContent = `${value}/10`;
+
+                        // Update feedback based on rating
+                        const feedback =
+                            value >= 8
+                                ? "Excellent! Keep showing God's love!"
+                                : value >= 6
+                                ? "Good effort! There's room to grow."
+                                : "Consider ways to show more love tomorrow.";
+                        ratingFeedback.textContent = feedback;
+                    });
+                }
+
+                // Action Items functionality
+                const addActionBtn = document.querySelector(".add-action-btn");
+                if (addActionBtn) {
+                    addActionBtn.addEventListener("click", () => {
+                        const action = prompt("Enter your custom love action:");
+                        if (action) {
+                            const actionItems =
+                                document.querySelector(".action-items");
+                            const newAction = document.createElement("div");
+                            newAction.className = "action-item";
+                            newAction.innerHTML = `
+                                                                                <input type="checkbox" id="action${Date.now()}">
+                                                                                <label for="action${Date.now()}">${action}</label>
+                                                                            `;
+                            actionItems.insertBefore(newAction, addActionBtn);
+                        }
+                    });
+                }
+
+                // Journal Prompts functionality
+                const prompts = [
+                    "How did you demonstrate God's love today?",
+                    "What challenges did you face in showing love?",
+                    "How can you better express God's love tomorrow?",
+                ];
+                let currentPrompt = 0;
+
+                const updatePrompt = () => {
+                    const promptElement = document.querySelector(".prompt p");
+                    const promptCounter =
+                        document.querySelector(".prompt-counter");
+                    if (promptElement) {
+                        promptElement.textContent = prompts[currentPrompt];
+                        promptCounter.textContent = `${currentPrompt + 1}/${
+                            prompts.length
+                        }`;
+                    }
+                };
+
+                const nextPromptBtn = document.querySelector(".next-prompt");
+                const prevPromptBtn = document.querySelector(".prev-prompt");
+
+                if (nextPromptBtn && prevPromptBtn) {
+                    nextPromptBtn.addEventListener("click", () => {
+                        if (currentPrompt < prompts.length - 1) {
+                            currentPrompt++;
+                            updatePrompt();
+                            prevPromptBtn.disabled = false;
+                            if (currentPrompt === prompts.length - 1) {
+                                nextPromptBtn.disabled = true;
+                            }
+                        }
+                    });
+
+                    prevPromptBtn.addEventListener("click", () => {
+                        if (currentPrompt > 0) {
+                            currentPrompt--;
+                            updatePrompt();
+                            nextPromptBtn.disabled = false;
+                            if (currentPrompt === 0) {
+                                prevPromptBtn.disabled = true;
+                            }
+                        }
+                    });
+                }
+
+                // Commitment functionality
+                const saveCommitmentBtn =
+                    document.querySelector(".save-commitment");
+                const commitmentInput =
+                    document.querySelector(".commitment-input");
+                const commitmentList =
+                    document.querySelector(".commitment-list");
+
+                if (saveCommitmentBtn && commitmentInput && commitmentList) {
+                    // Load saved commitments
+                    const savedCommitments = JSON.parse(
+                        localStorage.getItem("commitments") || "[]"
+                    );
+                    savedCommitments.forEach((commitment) => {
+                        const li = document.createElement("li");
+                        li.textContent = commitment;
+                        commitmentList.appendChild(li);
+                    });
+
+                    saveCommitmentBtn.addEventListener("click", () => {
+                        const commitment = commitmentInput.value.trim();
+                        if (commitment) {
+                            const li = document.createElement("li");
+                            li.textContent = commitment;
+                            commitmentList.appendChild(li);
+
+                            // Save to localStorage
+                            const commitments = JSON.parse(
+                                localStorage.getItem("commitments") || "[]"
+                            );
+                            commitments.push(commitment);
+                            localStorage.setItem(
+                                "commitments",
+                                JSON.stringify(commitments)
+                            );
+
+                            commitmentInput.value = "";
+                            showToast("Commitment saved! 🙏");
+                        }
+                    });
+                }
+            });
+        </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const trigger = document.getElementById("fruitTrigger");
+                const audio = document.getElementById("fruitSound");
+
+                let hasPlayed = sessionStorage.getItem("fruitSoundPlayed");
+
+                trigger.addEventListener("click", function () {
+                    // Animate
+                    trigger.classList.add("bounce");
+                    setTimeout(() => trigger.classList.remove("bounce"), 300);
+
+                    // Play sound only once per session
+                    if (!hasPlayed && audio) {
+                        audio.currentTime = 0;
+                        audio.play();
+                        sessionStorage.setItem("fruitSoundPlayed", "true");
+                        hasPlayed = true;
+                    }
+                });
+            });
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
